@@ -22,7 +22,7 @@
 // @name:th         PlumFont - เปลี่ยน Roboto, Segoe UI, Arial และฟอนต์อื่น ๆ
 // @name:fil        PlumFont - Palitan ang Roboto, Segoe UI, Arial, at iba pang mga font
 
-// @version         1.1.9
+// @version         1.2.0
 // @description     将网页的字体替换为你更喜欢的字体。停止使用 Segoe UI、Arial 与微软雅黑。将英文数字使用苹方的字体替换为 SF Pro 与 Inter。
 // @author          Fibert Loyee
 // @run-at          document-start
@@ -78,6 +78,7 @@
 // @match           https://docs.rs/*
 // @match           https://orm.drizzle.team/*
 // @match           https://www.cockroachlabs.com/*
+// @match           https://tanstack.com/*
 
 // @namespace    PlumFont
 // @license      MIT
@@ -847,7 +848,12 @@ const styleList = {
         .filters .filter-button {
             font-family: ${globalSansFont} !important;
         }
-  `
+    `,
+    "tanstack.com": `
+        pre code {
+            font-family: ${globalMonoFont} !important;
+        }
+    `,
 };
 
 const rulesList = [
@@ -1059,6 +1065,10 @@ const rulesList = [
     {
         domains: ["www.cockroachlabs.com"],
         style: ["cockroachdb"],
+    },
+    {
+        domains: ["tanstack.com"],
+        style: ["tanstack.com"],
     },
 ];
 
