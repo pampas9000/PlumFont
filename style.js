@@ -22,7 +22,7 @@
 // @name:th         PlumFont - เปลี่ยน Roboto, Segoe UI, Arial และฟอนต์อื่น ๆ
 // @name:fil        PlumFont - Palitan ang Roboto, Segoe UI, Arial, at iba pang mga font
 
-// @version         1.2.0
+// @version         1.2.1
 // @description     将网页的字体替换为你更喜欢的字体。停止使用 Segoe UI、Arial 与微软雅黑。将英文数字使用苹方的字体替换为 SF Pro 与 Inter。
 // @author          Fibert Loyee
 // @run-at          document-start
@@ -87,9 +87,9 @@
 // ==/UserScript==
 
 const globalMonoFont = `ui-monospace, "SF Mono", "Google Sans Mono", "JetBrains Mono","Roboto Mono", "Noto Color Emoji", monospace`;
-const globalSansFont = `ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "Inter Variable",'Segoe UI Variable Display','Google Sans Text', 'PingFang SC', "思源黑体", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
-const googleSansFont = `'Google Sans Text', "Inter", "Inter Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont,'Segoe UI Variable Display', "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
-const googleSansDisplayFont = `'Google Sans', 'Google Sans Display', "Inter", "Inter Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont,'Segoe UI Variable Display', "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
+const globalSansFont = `ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter Variable", "Inter Variable Text", "Inter", 'Segoe UI Variable Display','Google Sans Text', 'PingFang SC', "思源黑体", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
+const googleSansFont = `'Google Sans 17pt Text', "Inter Variable", "Inter Variable Text", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,'Segoe UI Variable Display', "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
+const googleSansDisplayFont = `'Google Sans', 'Google Sans Display', "Inter Variable", "Inter Variable Text", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,'Segoe UI Variable Display', "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
 const googleMonoFont = `"Google Sans Mono", "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, "Noto Color Emoji", monospace`;
 const globalSerifFont = `ui-serif, "New York","Noto Serif", "思源宋体 VF", "思源宋体", "思源宋体 CN VF", "思源宋体 CN", "Noto Color Emoji", serif`;
 
@@ -273,12 +273,12 @@ const styleList = {
         .IFnjPb, .pb3iw, .EyiEYb {
             font-family: ${googleSansDisplayFont} !important;
         }
-            
+
         /* Google Search: AI Overview */
-        .jloFI, .Pqkn2e {      
+        .jloFI, .Pqkn2e {
             font-family: ${googleSansDisplayFont} !important;
         }
-            
+
         /* Google Search: User Also Searched */
         .dg6jd {
             font-family: ${googleSansDisplayFont} !important;
