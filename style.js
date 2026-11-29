@@ -22,7 +22,7 @@
 // @name:th         PlumFont - เปลี่ยน Roboto, Segoe UI, Arial และฟอนต์อื่น ๆ
 // @name:fil        PlumFont - Palitan ang Roboto, Segoe UI, Arial, at iba pang mga font
 
-// @version         1.2.1
+// @version         1.2.2
 // @description     将网页的字体替换为你更喜欢的字体。停止使用 Segoe UI、Arial 与微软雅黑。将英文数字使用苹方的字体替换为 SF Pro 与 Inter。
 // @author          Fibert Loyee
 // @run-at          document-start
@@ -67,6 +67,8 @@
 // @match           https://typeorm.io/*
 // @match           https://gorm.io/*
 // @match           http://fxshu.top/*
+// @match           https://fxshu.top/*
+// @match           https://fxshu.org/*
 // @match           http://fxshw.cc/*
 // @match           https://*.cloudflare.com/*
 // @match           https://*.loro.dev/*
@@ -1023,7 +1025,7 @@ const rulesList = [
         style: ["gorm.io"],
     },
     {
-        domains: ["fxshu.top", "fuxsw.cc"],
+        domains: ["fxshu.top", "fuxsw.cc","fxshu.org"],
         style: ["general"],
     },
     {
