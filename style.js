@@ -22,17 +22,32 @@
 // @name:th         PlumFont - เปลี่ยน Roboto, Segoe UI, Arial และฟอนต์อื่น ๆ
 // @name:fil        PlumFont - Palitan ang Roboto, Segoe UI, Arial, at iba pang mga font
 
-// @version         1.2.2
+// @version         1.3.0
 // @description     将网页的字体替换为你更喜欢的字体。停止使用 Segoe UI、Arial 与微软雅黑。将英文数字使用苹方的字体替换为 SF Pro 与 Inter。
 // @author          Fibert Loyee
 // @run-at          document-start
 // @match           https://*.zhihu.com/*
-// @match           https://*github.com/*
+// @match           https://github.com/*
+// @match           https://*.github.com/*
 // @match           https://www.notion.so/*
 // @match           https://*.bilibili.com/*
 // @match           https://*.googlesource.com/*
-// @match           https://*.google.com/*
-// @match           https://*.google.com.*/*
+// @match           https://www.google.com/*
+// @match           https://google.com/*
+// @match           https://www.google.com.hk/*
+// @match           https://google.com.hk/*
+// @match           https://www.google.com.cn/*
+// @match           https://google.com.cn/*
+// @match           https://www.google.com.jp/*
+// @match           https://google.com.jp/*
+// @match           https://www.google.com.tw/*
+// @match           https://google.com.tw/*
+// @match           https://www.google.com.sg/*
+// @match           https://google.com.sg/*
+// @match           https://www.google.com.kr/*
+// @match           https://google.com.kr/*
+// @match           https://www.google.com.au/*
+// @match           https://google.com.au/*
 // @match           https://*.python.org/*
 // @match           https://*.youtube.com/*
 // @match           https://docs.flutter.dev/*
@@ -42,11 +57,13 @@
 // @match           https://www.reddit.com/*
 // @match           https://juejin.cn/*
 // @match           https://tauri.app/*
+// @match           https://*.tauri.app/*
 // @match           https://www.quora.com/*
 // @match           https://vuejs.org/*
+// @match           https://*.vuejs.org/*
 // @match           https://mybatis.org/*
 // @match           https://grpc.io/*
-// @match           https://*.chrome.com/*
+// @match           https://developer.chrome.com/*
 // @match           https://web.dev/*
 // @match           https://developer.android.com/*
 // @match           https://huggingface.co/*
@@ -57,7 +74,6 @@
 // @match           https://www.pixiv.net/*
 // @match           https://gin-gonic.com/*
 // @match           https://v2ex.com/*
-// @match           https://*.vuejs.org/*
 // @match           https://*.d2l.ai/*
 // @match           https://course.rs/*
 // @match           https://*.typescriptlang.org/*
@@ -70,1101 +86,523 @@
 // @match           https://fxshu.top/*
 // @match           https://fxshu.org/*
 // @match           http://fxshw.cc/*
+// @match           http://fuxsw.cc/*
 // @match           https://*.cloudflare.com/*
 // @match           https://*.loro.dev/*
 // @match           https://www.upwork.com/*
 // @match           https://stackoverflow.com/*
 // @match           https://*.gofiber.io/*
-// @match           https://*newsminimalist.com/*
-// @match           https://*.tauri.app/*
+// @match           https://newsminimalist.com/*
+// @match           https://*.newsminimalist.com/*
 // @match           https://docs.rs/*
 // @match           https://orm.drizzle.team/*
 // @match           https://www.cockroachlabs.com/*
 // @match           https://tanstack.com/*
 
-// @namespace    PlumFont
-// @license      MIT
-// @downloadURL  https://raw.githubusercontent.com/bamboo512/PlumFont/main/style.js
+// @namespace       PlumFont
+// @license         MIT
+// @grant           GM_addStyle
+// @downloadURL     https://raw.githubusercontent.com/bamboo512/PlumFont/main/style.js
 
 // ==/UserScript==
 
-const globalMonoFont = `ui-monospace, "SF Mono", "Google Sans Mono", "JetBrains Mono","Roboto Mono", "Noto Color Emoji", monospace`;
-const globalSansFont = `ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter Variable", "Inter Variable Text", "Inter", 'Segoe UI Variable Display','Google Sans Text', 'PingFang SC', "思源黑体", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
-const googleSansFont = `'Google Sans 17pt Text', "Inter Variable", "Inter Variable Text", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,'Segoe UI Variable Display', "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
-const googleSansDisplayFont = `'Google Sans', 'Google Sans Display', "Inter Variable", "Inter Variable Text", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,'Segoe UI Variable Display', "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
-const googleMonoFont = `"Google Sans Mono", "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, "Noto Color Emoji", monospace`;
-const globalSerifFont = `ui-serif, "New York","Noto Serif", "思源宋体 VF", "思源宋体", "思源宋体 CN VF", "思源宋体 CN", "Noto Color Emoji", serif`;
-
-const domain = window.location.host;
-console.log(domain);
-
-/** Judge which language is used */
-let lang = "zh-CN";
-function judgeLanguage() {
-    lang = document.documentElement.lang;
-    if (lang === undefined) {
-        lang = window.navigator.language;
-    }
-}
-function judgePlatform() {
-    let platform = "Not known";
-    if (navigator.appVersion.indexOf("Win") !== -1) platform = "Windows";
-    if (navigator.appVersion.indexOf("Mac") !== -1) platform = "macOS";
-    if (navigator.appVersion.indexOf("X11") !== -1) platform = "UNIX";
-    if (navigator.appVersion.indexOf("Linux") !== -1) platform = "Linux";
-    return platform;
-}
-
-judgeLanguage();
-
-const styleList = {
-    "general": `
-        html,body, input, textarea, select, button,h1,h2,h3,h4,h5,h6,b, strong{
-            font-family: ${globalSansFont} !important;
-        }
-
-        code,pre{
-            font-family: ${globalMonoFont} !important;
-        } `,
-    github: `
-        body {
-            font-family:${googleSansFont} !important;
-        }
-
-        :root {
-            --fontStack-sansSerif: ${googleSansFont} !important;
-            --fontStack-sansSerifDisplay: ${googleSansFont} !important;
-            --fontStack-system: ${googleSansFont} !important;
-            --fontStack-monospace: ${googleMonoFont} !important;
-        }
-
-        .markdown-body, .f0-mktg, .f1-mktg, .f2-mktg, .f3-mktg, .f4-mktg, .f5-mktg, .f6-mktg {
-            font-family:${googleSansFont} !important;
-        } `,
-
-    notion: `
-        .notion-app-inner,.notion-selectable, .notion-page-block, div[placeholder*='Heading'] {
-            font-family:  ${globalSansFont} !important;
-        }
-
-        span[spellcheck='false'], div[spellcheck='false']{
-            font-family: ${globalMonoFont} !important;
-        }`,
-    bilibili: `
-        /* 用户详情页中，"主页、动态、投稿、合计和列表" 后的数字 字体 */
-        .n .n-num{
-            font-family:${googleSansFont}
-        }
-        .user-info .info-content .info-value[data-v-32ccf620]{   /* 用户详情页中，右下角 "个人资料 UID" 部分的字体 */
-            font-family:${googleSansFont};
-        }
-        div {
-            font-family:  ${googleSansFont} !important;
-        }
-
-        /* 首页 - 视频标题 */
-        .bili-video-card .bili-video-card__info--tit>a {
-            font-family:  ${googleSansFont} !important;
-        }
-
-        /*  视频标题  */
-        .video-info-v1 .video-title{
-            font-family:  ${googleSansFont} !important;
-        }
-
-        /* ‘评论’ 标题 */
-        .reply-header .reply-navigation .nav-bar .nav-title .nav-title-text[data-v-4ccb5ad5]{
-            font-family:  ${googleSansFont} !important;
-        }
-
-        /*  评论数字计数和评论内容  */
-        .bili-comment.browser-pc *{
-            font-family:  ${googleSansFont} !important;
-        }
-
-        /* 视频详情页 - 右侧推荐视频标题 */
-        .video-page-card-small .card-box .info .title{
-            font-family:  ${googleSansFont} !important;
-        }
-
-        /* 视频字幕 */
-        .bpx-player-subtitle-panel-text{
-            font-family: ${googleSansFont} !important;
-        }
-
-        `,
-    googleSource: `
-        .u-monospace {
-            font-family: ${globalMonoFont} !important;
-        }
-
-        .Site {
-            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Google Sans Text","Inter", "Segoe UI Variable Display","Apple Color Emoji", sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"!important;
-        } `,
-    google: `
-        .gsfi, .lst,.gb_2a:not(.gb_Xd),.YrbPuc, .qHx7jd,.wHYlTd, h1, h2, h3, h4, h5, h6, body, .gb_ne, .ynRric, .wwUB2c, .lh87ke:link, .lh87ke:visited, .sbdb, .kpbb, .kpgrb, .ksb, .OouJcb, .rzG2be, .gb_oe,.gb_gd,.gb_ld, .kno-ecr-pt,.ynRric,.mus_tt8,.g,body,html,input,.std{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Pop-over - Personal Info After Clicking Avatar */
-        .ZnExKf, .zpoCob{
-            font: 400 12px/16px ${googleSansFont} !important;
-        }
-
-
-        /* Video Search Result */
-        .WU6Mge {
-            font-family: ${googleSansDisplayFont} !important;
-        }
-        .Z1UVNe, .N2M7ie, .ZkkK1e.ZkkK1e, .NJU16b{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* Shopping */
-        .aULzUe, .bONr3b, .sh-sp__pswtr, .iXEZD{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* search result Counts */
-        #result-stats{
-        font-family: ${googleSansFont} !important;
-        }
-
-        /* Search Bar */
-        textarea {
-            font-family: ${googleSansFont} !important;
-        }
-
-        .gb_Ed{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Search ToolBar */
-        .GLcBOb{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* Related Search Item */
-        .e9EfHf{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Settings */
-        .q0yked{
-            font-family: ${googleSansFont} !important;
-        }
-
-        body{
-            font-family: ${googleSansFont} !important;
-        }
-        pre, code, kbd, samp{
-            font-family: ${globalMonoFont} !important;
-        }
-
-        .chr-copy {
-            font-family: ${googleSansFont} !important;
-        }
-
-        .ApHyTb, .iAIpCb, .ZFiwCf, .HJSKzf, .gb_M, .o6OF0 .HrUlUc, .o6OF0 .PnfqLc, .Vlt3wb, .vk_h, .vk_sh, .Uekwlc, .IFvyDb.hb8SAc, .IVvPP .zloOqf, #rhs .ss6qqb .zloOqf, .C0mf1d, .HmPpvd, .eUOBKb, .tNxQIb, .gb_Da, .gb_Fd, .gb_0d:not(.gb_ne), .gb_L, .VwiC3b {
-            font-family: ${googleSansFont} !important;
-        }
-
-        .IFnjPb, .pb3iw, .EyiEYb {
-            font-family: ${googleSansDisplayFont} !important;
-        }
-
-        /* Google Search: AI Overview */
-        .jloFI, .Pqkn2e {
-            font-family: ${googleSansDisplayFont} !important;
-        }
-
-        /* Google Search: User Also Searched */
-        .dg6jd {
-            font-family: ${googleSansDisplayFont} !important;
-        }
-
-        /* Google Search: AI Overview Title ("Search Labs: AI Overview") */
-        .Fzsovc, .YWpX0d {
-            font-family: ${googleSansDisplayFont} !important;
-        }
-
-        /* Related Questions - Question Title */
-        .CSkcDe, .related-question-pair div.iDjcJe {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Related Questions - Question Desc */
-        .tNxQIb, .g7pt6d .JCzEY, .p2M1Qe .f5cPye {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* AI may include mistakes */
-        .DuQANe {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Google Search: Homepage Top Right */
-        .gb_Z {
-            font-family: ${googleSansDisplayFont} !important;
-        }
-
-        `,
-
-    youtube: `
-        html,body,
-        .ytd-rich-grid-media,
-        .ytd-video-meta-block,
-        .ytd-active-account-header-renderer,
-        .ytd-compact-link-renderer,
-        tp-yt-paper-item,
-        .ytd-video-renderer,
-        .ytd-compact-video-renderer,
-        .html5-video-player,
-        .ytd-video-secondary-info-renderer,
-        .ytp-caption-segment {
-            font-family:${googleSansFont} !important;
-        }
-
-        /*  aria-label  */
-        button[aria-label]:focus:after,
-        button[aria-label]:hover:after{
-            font-family:${googleSansFont} !important;
-        }
-
-        /*  Channel - Text Above Banner */
-        #primary-links.ytd-c4-tabbed-header-renderer yt-formatted-string.ytd-c4-tabbed-header-renderer{
-            font-family:${googleSansFont} !important;
-
-        }
-        /*  Channel - Section Title  */
-        tp-yt-paper-tab{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /* Logo - Country Short Name */
-        .ytd-topbar-logo-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /*  Short Video Title */
-        #video-title.ytd-rich-grid-slim-media{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /*  Sidebar - Title  */
-        .title.ytd-guide-entry-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /*  Copyright  */
-        #copyright{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /* Explore - Title */
-        .ytd-destination-button-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Explore - New Creator - 创作者新秀 */
-        .ytd-shelf-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Explorer - New Creator - Video Title */
-        .ytd-grid-video-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /* Shorts - Title */
-        .title.ytd-reel-player-header-renderer{
-            font-family:${googleSansFont} !important;
-        }
-        /* Shorts - Author/Channel Name */
-        #channel-name.ytd-reel-player-header-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Shorts - Subscribe Button  */
-        tp-yt-paper-button{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Shorts - Comment Title & Comments Number */
-        .ytd-engagement-panel-title-header-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Shorts - Comment Input Box */
-        .ytd-comment-simplebox-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Shorts - Comment Author Name */
-        tp-yt-paper-dialog{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /*  Comment - Pinned Comment Badge  */
-        ytd-pinned-comment-badge-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /*  Comment - Comment Time  */
-        .published-time-text.ytd-comment-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /*  Comment Content  */
-        #content-text.ytd-comment-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /*  Comment - Upvote Number  */
-        #vote-count-middle.ytd-comment-action-buttons-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /*  Comment - Reply Button  */
-        ytd-comment-action-buttons-renderer:not([use-comment-icon]) #reply-button.ytd-comment-action-buttons-renderer ytd-button-renderer.ytd-comment-action-buttons-renderer:not([is-icon-button]).ytd-comment-action-buttons-renderer, ytd-comment-action-buttons-renderer:not([use-comment-icon]) #reply-button-end.ytd-comment-action-buttons-renderer ytd-button-renderer.ytd-comment-action-buttons-renderer:not([is-icon-button]).ytd-comment-action-buttons-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Comment - Reply Number  */
-        #expander.ytd-comment-replies-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /*  Channel - Featured Channel  */
-        .ytd-grid-channel-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-        /* Channel - About  */
-        .ytd-channel-about-metadata-renderer{
-            font-family:${googleSansFont} !important;
-        }
-
-
-        /* Notification - Title  */
-        .message.ytd-notification-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Notification - Time  */
-        .metadata.ytd-notification-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* Settings - Page Introduction - H1: Name & Title & Text  */
-        .ytd-page-introduction-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Settings - H2: Settings Section Title & Description  */
-        .ytd-item-section-header-renderer {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Setting - H3: Options Title & Text */
-        .ytd-settings-options-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Settings - H4: Settings Item Title & Description  */
-        .ytd-settings-switch-renderer {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Settings - Channel  */
-        .ytd-channel-options-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Settings - Connected App  */
-        .ytd-connected-app-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Settings - Advanced Settings - YouTube ID  */
-        .yt-copy-link-renderer{
-            font-family: ${googleMonoFont} !important;
-        }
-
-
-        /*  Others
-            Dropdown Menu,
-            Radio Option,
-            Right Click Menu
-            Input Box,
-            Alert with Button,
-            Message,
-            Icon Button,
-         */
-        .ytd-dropdown-item-renderer,
-        .ytd-settings-radio-option-renderer,
-        .ytd-menu-service-item-renderer,
-        input,
-        .ytd-alert-with-button-renderer,
-        .ytd-message-renderer,
-        .yt-icon-button,
-         {
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* Visit History - History Filter Title */
-        .ytd-sub-feed-selector-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Visit History - Community History Title & Timestamp */
-        .ytd-comment-history-entry-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* Your Films - Page Introduction */
-        #subscriber-count.ytd-c4-tabbed-header-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Your Films - Video Title & Category & Timestamp */
-        .ytd-grid-movie-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-
-        /* Media Library - Page Title & Playlist Owner */
-        .ytd-playlist-sidebar-primary-info-renderer,
-        .ytd-video-owner-renderer {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Playlist - Video Title & Timestamp */
-        .ytd-playlist-video-renderer,
-        .ytd-grid-playlist-renderer {
-            font-family: ${googleSansFont} !important;
-        }
-
-        /* Voice Search */
-        .ytd-voice-search-dialog-renderer{
-            font-family: ${googleSansFont} !important;
-        }
-
-            `,
-
-    "dev.to": `
-
-        :root{
-            --ff-sans-serif: ${globalSansFont} !important;
-            --ff-monospace: ${globalMonoFont} !important;
-            --ff-serif: ${globalSerifFont} !important;
-        }
-
-        `,
-    medium: `
-        .a,.bv,.bc {
-            font-family:${globalSansFont} !important;
-        } `,
-    reddit: `
-        body,
-        ._292iotee39Lmt0MkQZ2hPV,
-        ._2ucWAzao-GLL6qRJ4USwVJ,
-        ._1zPvgKHteTOub9dKkvrOl4,
-        ._3Eyh3vRo5o4IfzVZXhaWAG,
-        ._2baJGEALPiEMZpWB2iWQs7 .public-DraftEditor-content,
-        ._1ra1vBLrjtHjhYDZ_gOy8F,
-        ._2tU8R9NTqhvBrhoNAXWWcP,
-        ._10BQ7pjWbeYP63SAPNS8Ts,
-        ._6_44iTtZoeY6_XChKt5b0,
-        ._3zbhtNO0bdck0oYbYRhjMC,
-        ._10BQ7pjWbeYP63SAPNS8Ts,
-        ._1sDtEhccxFpHDn2RUhxmSq,
-        ._34dh2eyzMvJfjCBLeoWiDD {
-            font-family: ${globalSansFont} !important;
-        } `,
-    juejin: `
-        body, html, .markdown-body{
-        font-family: ${globalSansFont} !important;
-        }
-        .markdown-body pre, .markdown-body code, code, pre {
-        font-family: ${globalMonoFont} !important;
-        } `,
-    "grpc.io": `
-        .td-search-input{
-        font-family: "Font Awesome 5 Free", ${globalSansFont} !important;
-        } `,
-    "developer.chrome.com": `
-        .banner, .material-button, .skip-link, .toc__wrapper a, .type, .type ol:not([class])>li::before, .type--caption, .type--label, .type--small, :root{
-            font-family: ${googleSansFont} !important;
-        }
-        .type code, .type pre{
-            font-family: ${googleMonoFont} !important;
-        }
-    `,
-    "web.dev": `
-        body{
-            font-family: ${googleSansFont} !important;
-        }
-        code {
-            font-family: ${googleMonoFont} !important;
-        }
-    `,
-    "developer.android.com": `
-        :root{
-            --devsite-primary-font-family: ${googleSansFont} !important;
-            --devsite-code-font-family: ${googleMonoFont} !important;
-        }
-    `,
-    "infoq.cn": `
-        html, body, button, input, select, textarea{
-            font-family: ${googleSansFont} !important;
-        }
-
-        .article-preview[data-type=doc]{
-            font-family: ${googleSansFont} !important;
-        }
-
-        code, pre, pre tt, .article-preview [data-type=codeline], [data-type=doc] code, .article-preview code {
-            font-family: ${globalMonoFont} !important;
-        }
-    `,
-    mdBook: `
-        .fa {
-            font-family: FontAwesome !important;
-        }
-        html, body, input, textarea, select, h1, h2, h3, h4, h5, h6, b, strong {
-            font-family: ${googleSansFont} !important;
-        }
-
-        code, pre, .ace_editor {
-            font-family: ${globalMonoFont} !important;
-        }
-
-        .menu-title {
-            font-weight: 400;
-        }
-    `,
-    "gin-gonic.com": `
-        html, body {
-            font-family: ${globalSansFont} !important;
-        }
-
-        pre, code, kbd, samp{
-            font-family: ${globalMonoFont} !important;
-        }
-    `,
-    "vuejs.org": `
-    pre, code, kbd, samp{
-        font-family: ${globalMonoFont} !important;
+(() => {
+    "use strict";
+
+    // --- 字体栈定义 ---
+    const INTER_STACK = `"Inter Variable", "Inter Variable Text", "Inter"`;
+    const SYSTEM_SANS = `ui-sans-serif, -apple-system, BlinkMacSystemFont`;
+    const CJK_FALLBACK = `"PingFang SC", "Source Han Sans SC", "思源黑体", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif`;
+
+    const FONT = {
+        mono: `ui-monospace, "SF Mono", "Google Sans Mono", "JetBrains Mono", "Roboto Mono", "Noto Color Emoji", monospace`,
+        googleMono: `"Google Sans Mono", "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, "Noto Color Emoji", monospace`,
+        sans: `${SYSTEM_SANS}, ${INTER_STACK}, "Segoe UI Variable Display", "Google Sans Text", ${CJK_FALLBACK}`,
+        googleSans: `"Google Sans 17pt Text", ${INTER_STACK}, ${SYSTEM_SANS}, "Segoe UI Variable Display", ${CJK_FALLBACK}`,
+        googleDisplay: `"Google Sans", "Google Sans Display", ${INTER_STACK}, ${SYSTEM_SANS}, "Segoe UI Variable Display", ${CJK_FALLBACK}`,
+        serif: `ui-serif, "New York", "Noto Serif", "思源宋体 VF", "思源宋体", "思源宋体 CN VF", "思源宋体 CN", "Noto Color Emoji", serif`,
+    };
+
+    // --- CSS 构建辅助函数 ---
+    const rule = (selectors, declarations) => {
+        const sel = Array.isArray(selectors) ? selectors.join(",\n") : selectors;
+        return `${sel} {\n    ${declarations}\n}`;
+    };
+
+    const fontRule = (font, selectors, important = true) =>
+        rule(selectors, `font-family: ${font}${important ? " !important" : ""};`);
+
+    const varsRule = (selector, vars, important = true) => {
+        const suffix = important ? " !important" : "";
+        const body = Object.entries(vars)
+            .map(([key, value]) => `${key}: ${value}${suffix};`)
+            .join("\n    ");
+        return rule(selector, body);
+    };
+
+    // --- 站点样式工厂（仅在命中域名时按需构造，避免在无关页面分配大量字符串） ---
+    const styleBuilders = {
+        general: () => [
+            fontRule(FONT.sans, ["html", "body", "input", "textarea", "select", "button", "h1", "h2", "h3", "h4", "h5", "h6", "b", "strong"]),
+            fontRule(FONT.mono, ["code", "pre"]),
+        ].join("\n"),
+
+        // 知乎主站、专栏（zhuanlan.zhihu.com）与盐言页面
+        // 知乎全站正文/标题/输入框主要通过 --zFontSansSerif 与 --zFontMonospace 继承，
+        // 无需硬覆盖 h1~h6/b/strong；仅需额外覆盖少数硬编码 PingFang SC 的组件（如右侧“大家都在搜”）
+        zhihu: () => [
+            varsRule(["html", ":root"], {
+                "--zFontSansSerif": FONT.sans,
+                "--zFontMonospace": FONT.mono,
+                "--rv-base-font-family": FONT.sans,
+                "--mu-base-font-family": FONT.sans,
+            }),
+            fontRule(FONT.sans, [
+                "html", "body",
+                // 右侧“大家都在搜”热搜卡片在知乎 CSS 中写死了 font-family: PingFang SC
+                ".HotSearchCard-change", ".HotSearchCard-itemText", ".HotSearchCard-tag",
+                // 商业广告、文章底部卡片与付费/盐选弹窗中硬编码了 PingFang SC
+                ".KfeCollection-PaySuccessModal-time", ".KfeCollection-PaidConsultCard",
+                ".KfeCollection-MessageEventModal", ".KfeCollection-CreateSaltCard-header",
+                ".New-KfeCollection-CreateSaltCard-header", ".VideoUploadForm-videoTypeModalTitle",
+                ".pc-ylh-ad-bigimg-desc", ".pc-ylh-ad-bigimg-title",
+                ".pc-ylh-ad-textlink-desc", ".pc-ylh-ad-textlink-title",
+                ".pc-ylh-ad-cta", ".pc-ylh-ad-footer-name", ".pc-ylh-ad-footer-tag",
+                "[class*='pc-article-answer-']",
+            ]),
+            fontRule(FONT.mono, [
+                "code", "pre", "kbd", "samp",
+                ".ai-works-markdown code", ".ai-works-markdown pre code",
+            ]),
+        ].join("\n"),
+
+        github: () => [
+            fontRule(FONT.googleSans, [
+                "body",
+                ".markdown-body",
+                ".f0-mktg", ".f1-mktg", ".f2-mktg", ".f3-mktg", ".f4-mktg", ".f5-mktg", ".f6-mktg",
+            ]),
+            varsRule(":root", {
+                "--fontStack-sansSerif": FONT.googleSans,
+                "--fontStack-sansSerifDisplay": FONT.googleSans,
+                "--fontStack-system": FONT.googleSans,
+                "--fontStack-monospace": FONT.googleMono,
+            }),
+        ].join("\n"),
+
+        notion: () => [
+            fontRule(FONT.sans, [".notion-app-inner", ".notion-selectable", ".notion-page-block", "div[placeholder*='Heading']"]),
+            fontRule(FONT.mono, ["span[spellcheck='false']", "div[spellcheck='false']"]),
+        ].join("\n"),
+
+        // B 站首页、视频详情页与新版 Web Components 评论区（<bili-comments>）
+        // B 站在 html, body 上强设了 PingFang SC / HarmonyOS_Regular !important，评论 Shadow DOM 正文则通过 --bili-font-family 继承；
+        // 移除已失效的旧版类名（.n-num / data-v-* / .video-info-v1 / .bili-comment.browser-pc）与会误伤图标的 div 全局覆盖
+        bilibili: () => [
+            varsRule(["html", ":root"], {
+                "--bili-font-family": FONT.googleSans,
+            }),
+            fontRule(FONT.googleSans, [
+                "html", "body",
+                ".bili-video-card .bili-video-card__info--tit > a",
+                ".video-info-title .video-title",
+                ".video-page-card-small .card-box .info .title",
+                // 字幕与播放器局部硬编码字体的文本
+                ".bpx-player-subtitle-panel-text",
+                ".bili-subtitle-x-subtitle-panel-text",
+                ".bili-subtitle-x-subtitle-rawmeat-text",
+                ".bpx-player-follow-name",
+                ".bpx-player-follow-text",
+                ".bpx-player-dm-delivery-wrap",
+                ".bili-danmaku-x-goodsLike-text",
+                // 登录弹窗与 Toast 提示
+                ".bili-mini-content-wp .login-scan-title",
+                ".bili-mini-content-wp .login-scan-desc p",
+                ".toast_wp .toast__content",
+            ]),
+            fontRule(FONT.googleMono, [
+                "code", "kbd", "pre", "samp",
+                ".ql-editor .ql-font-monospace",
+            ]),
+        ].join("\n"),
+
+        googleSource: () => [
+            fontRule(FONT.mono, ".u-monospace"),
+            fontRule(FONT.googleSans, ".Site"),
+        ].join("\n"),
+
+        // Google 搜索主站（homepage 与 SERP 通用）
+        // 策略：用稳定容器 ID / ARIA 角色代替易随构建轮换的混淆类名
+        google: () => {
+            const regions = [
+                "#gb",                     // 顶部 OneGoogle 栏（Gmail、图片、应用菜单、登录/头像）
+                "div[role=\"navigation\"]",// 首页顶部导航容器
+                "#hdtb", "#top_nav", "#appbar", // 搜索页标签栏与工具栏
+                "#rso", "#rhs", "#botstuff", "#footcnt", // 有机搜索结果、右侧知识面板、相关搜索与页脚
+                "[role=\"contentinfo\"]", "#SIvCob", // 首页底栏与语言切换行
+                "#m-x-content",            // AI 概览（位于 #rso 之外的独立同级容器）
+                "body > div[ng-non-bindable]", // 悬浮头像/应用图标时直接挂在 body 末尾的提示卡
+            ].join(", ");
+
+            const targets = "h1, h2, h3, h4, h5, h6, a, p, span, div, cite, ul, ol, li, td, th, strong, mark, button, [role=\"heading\"]";
+
+            // AI 概览底部的追问输入框及其光标测算镜像层：依赖原生字体度量计算光标位置，改字体会导致光标与字符错位
+            const aiInputExcludes = [
+                "[data-xid=\"aim-mars-input-plate\"]", "[data-xid=\"aim-mars-input-plate\"] *",
+                "[animating-caret]", "[animating-caret] *",
+            ];
+
+            // 保护代码块（等宽字体）、Google 图标字体及 AI 追问输入框
+            const commonExcludes = [
+                "pre", "pre *", "code", "code *", "kbd", "samp",
+                ".google-symbols", ".material-icons", ".material-icons-outlined", ".DPvwYc", ".z1asCe", ".z1asCe *",
+                ...aiInputExcludes,
+            ].join(", ");
+
+            // 常规区域内额外排除所有输入/可编辑控件
+            const regionExcludes = [
+                "input", "textarea", "[contenteditable]", "[contenteditable] *",
+                commonExcludes,
+            ].join(", ");
+
+            return [
+                fontRule(FONT.googleSans, [
+                    "html", "body", "select", "button",
+                    "input[type=\"submit\"]", "input[type=\"button\"]", // 首页“Google 搜索 / 手气不错”按钮
+                    "#result-stats", "#SIvCob", "body > div[ng-non-bindable]",
+                    // 仅放开顶部主搜索框（form[role="search"]）及其联想下拉，不波及 AI 追问框
+                    `form[role="search"]:not(${aiInputExcludes.join(", ")}) :is(input, textarea, [role="option"], span, div):not(${commonExcludes})`,
+                    `:is(${regions}) :is(${targets}):not(${regionExcludes})`,
+                ]),
+                fontRule(FONT.mono, ["pre", "pre *", "code", "code *", "kbd", "samp"]),
+            ].join("\n");
+        },
+
+        youtube: () => [
+            fontRule(FONT.googleSans, [
+                "html", "body", "input", "tp-yt-paper-item", "tp-yt-paper-tab",
+                "tp-yt-paper-button", "tp-yt-paper-dialog",
+                ".ytd-rich-grid-media", ".ytd-video-meta-block",
+                ".ytd-active-account-header-renderer", ".ytd-compact-link-renderer",
+                ".ytd-video-renderer", ".ytd-compact-video-renderer",
+                ".html5-video-player", ".ytd-video-secondary-info-renderer",
+                ".ytp-caption-segment",
+                "button[aria-label]:focus:after", "button[aria-label]:hover:after",
+                "#primary-links.ytd-c4-tabbed-header-renderer yt-formatted-string.ytd-c4-tabbed-header-renderer",
+                ".ytd-topbar-logo-renderer",
+                "#video-title.ytd-rich-grid-slim-media",
+                ".title.ytd-guide-entry-renderer", "#copyright",
+                ".ytd-destination-button-renderer", ".ytd-shelf-renderer", ".ytd-grid-video-renderer",
+                ".title.ytd-reel-player-header-renderer", "#channel-name.ytd-reel-player-header-renderer",
+                ".ytd-engagement-panel-title-header-renderer", ".ytd-comment-simplebox-renderer",
+                "ytd-pinned-comment-badge-renderer",
+                ".published-time-text.ytd-comment-renderer", "#content-text.ytd-comment-renderer",
+                "#vote-count-middle.ytd-comment-action-buttons-renderer",
+                "ytd-comment-action-buttons-renderer:not([use-comment-icon]) #reply-button.ytd-comment-action-buttons-renderer ytd-button-renderer.ytd-comment-action-buttons-renderer:not([is-icon-button]).ytd-comment-action-buttons-renderer",
+                "ytd-comment-action-buttons-renderer:not([use-comment-icon]) #reply-button-end.ytd-comment-action-buttons-renderer ytd-button-renderer.ytd-comment-action-buttons-renderer:not([is-icon-button]).ytd-comment-action-buttons-renderer",
+                "#expander.ytd-comment-replies-renderer",
+                ".ytd-grid-channel-renderer", ".ytd-channel-about-metadata-renderer",
+                ".message.ytd-notification-renderer", ".metadata.ytd-notification-renderer",
+                ".ytd-page-introduction-renderer", ".ytd-item-section-header-renderer",
+                ".ytd-settings-options-renderer", ".ytd-settings-switch-renderer",
+                ".ytd-channel-options-renderer", ".ytd-connected-app-renderer",
+                ".ytd-dropdown-item-renderer", ".ytd-settings-radio-option-renderer",
+                ".ytd-menu-service-item-renderer", ".ytd-alert-with-button-renderer",
+                ".ytd-message-renderer", ".yt-icon-button",
+                ".ytd-sub-feed-selector-renderer", ".ytd-comment-history-entry-renderer",
+                "#subscriber-count.ytd-c4-tabbed-header-renderer", ".ytd-grid-movie-renderer",
+                ".ytd-playlist-sidebar-primary-info-renderer", ".ytd-video-owner-renderer",
+                ".ytd-playlist-video-renderer", ".ytd-grid-playlist-renderer",
+                ".ytd-voice-search-dialog-renderer",
+            ]),
+            fontRule(FONT.googleMono, ".yt-copy-link-renderer"),
+        ].join("\n"),
+
+        "dev.to": () => varsRule(":root", {
+            "--ff-sans-serif": FONT.sans,
+            "--ff-monospace": FONT.mono,
+            "--ff-serif": FONT.serif,
+        }),
+
+        medium: () => fontRule(FONT.sans, [".a", ".bv", ".bc"]),
+
+        reddit: () => fontRule(FONT.sans, [
+            "body",
+            "._292iotee39Lmt0MkQZ2hPV", "._2ucWAzao-GLL6qRJ4USwVJ",
+            "._1zPvgKHteTOub9dKkvrOl4", "._3Eyh3vRo5o4IfzVZXhaWAG",
+            "._2baJGEALPiEMZpWB2iWQs7 .public-DraftEditor-content",
+            "._1ra1vBLrjtHjhYDZ_gOy8F", "._2tU8R9NTqhvBrhoNAXWWcP",
+            "._10BQ7pjWbeYP63SAPNS8Ts", "._6_44iTtZoeY6_XChKt5b0",
+            "._3zbhtNO0bdck0oYbYRhjMC", "._1sDtEhccxFpHDn2RUhxmSq",
+            "._34dh2eyzMvJfjCBLeoWiDD",
+        ]),
+
+        juejin: () => [
+            fontRule(FONT.sans, ["body", "html", ".markdown-body"]),
+            fontRule(FONT.mono, [".markdown-body pre", ".markdown-body code", "code", "pre"]),
+        ].join("\n"),
+
+        "grpc.io": () => fontRule(`"Font Awesome 5 Free", ${FONT.sans}`, ".td-search-input"),
+
+        "developer.chrome.com": () => [
+            fontRule(FONT.googleSans, [
+                ".banner", ".material-button", ".skip-link", ".toc__wrapper a",
+                ".type", ".type ol:not([class])>li::before",
+                ".type--caption", ".type--label", ".type--small", ":root",
+            ]),
+            fontRule(FONT.googleMono, [".type code", ".type pre"]),
+        ].join("\n"),
+
+        "web.dev": () => [
+            fontRule(FONT.googleSans, "body"),
+            fontRule(FONT.googleMono, "code"),
+        ].join("\n"),
+
+        "developer.android.com": () => varsRule(":root", {
+            "--devsite-primary-font-family": FONT.googleSans,
+            "--devsite-code-font-family": FONT.googleMono,
+        }),
+
+        "infoq.cn": () => [
+            fontRule(FONT.googleSans, ["html", "body", "button", "input", "select", "textarea", ".article-preview[data-type=doc]"]),
+            fontRule(FONT.mono, ["code", "pre", "pre tt", ".article-preview [data-type=codeline]", "[data-type=doc] code", ".article-preview code"]),
+        ].join("\n"),
+
+        mdBook: () => [
+            fontRule("FontAwesome", ".fa"),
+            fontRule(FONT.googleSans, ["html", "body", "input", "textarea", "select", "h1", "h2", "h3", "h4", "h5", "h6", "b", "strong"]),
+            fontRule(FONT.mono, ["code", "pre", ".ace_editor"]),
+            rule(".menu-title", "font-weight: 400;"),
+        ].join("\n"),
+
+        "gin-gonic.com": () => [
+            fontRule(FONT.sans, ["html", "body"]),
+            fontRule(FONT.mono, ["pre", "code", "kbd", "samp"]),
+        ].join("\n"),
+
+        "vuejs.org": () => fontRule(FONT.mono, ["pre", "code", "kbd", "samp", ".line-number"]),
+
+        "typescriptlang.org": () => varsRule("html", { "--body-font": FONT.sans }),
+
+        "authing.cn": () => fontRule(FONT.sans, [
+            "body",
+            ".styles_equityContainer__12r1u .styles_contextContainer__24onK .styles_contextText__3_t3U",
+        ]),
+
+        "go.dev": () => [
+            fontRule(FONT.sans, ["body", "html"]),
+            fontRule(FONT.mono, ["pre", "code"]),
+        ].join("\n"),
+
+        "typeorm.io": () => [
+            fontRule(FONT.sans, ["h1", "h2", "h3"]),
+            fontRule(FONT.mono, ['code[class*="language-"]', 'pre[class*="language-"]']),
+        ].join("\n"),
+
+        "gorm.io": () => [
+            fontRule(FONT.sans, [".article-title", "body", ".sidebar-title", ".sidebar-link", ".toc-link"]),
+            fontRule(FONT.googleSans, ".main-nav-link"),
+            fontRule(FONT.mono, ["pre", "code"]),
+        ].join("\n"),
+
+        "cloudflare.com": () => [
+            fontRule(FONT.sans, ["body", "button", ".c_ei", ".c_eo", ".windows"]),
+            fontRule(FONT.mono, ["code", "pre", ".c_oi", ".margin-view-overlays", ".view-lines.monaco-mouse-cursor-text"]),
+            varsRule(".editor-instance", {
+                "--testMessageDecorationFontFamily": FONT.mono,
+                "--code-editorInlayHintsFontFamily": FONT.mono,
+            }),
+        ].join("\n"),
+
+        "upwork.com": () => varsRule(":root", {
+            "--font-family-base": FONT.sans,
+            "--font-family-monospace": FONT.mono,
+        }),
+
+        stackoverflow: () => varsRule(["html", "body"], {
+            "--ff-sans": FONT.sans,
+            "--ff-mono": FONT.mono,
+            "--ff-serif": FONT.serif,
+        }),
+
+        "gofiber.io": () => [
+            varsRule(":root", {
+                "--ifm-font-family-base": FONT.sans,
+                "--ifm-font-family-monospace": FONT.mono,
+            }),
+            rule("body", `font: 16px/1.6 ${FONT.sans} !important;`),
+            fontRule(FONT.sans, "input"),
+        ].join("\n"),
+
+        "tauri.app": () => varsRule(":root", {
+            "--__sl-font-system": FONT.sans,
+            "--__sl-font-system-mono": FONT.mono,
+        }),
+
+        "docs.rs": () => fontRule(FONT.mono, ["code", "pre", ".code-header"]),
+
+        "orm.drizzle.team": () => fontRule(FONT.mono, "code"),
+
+        cockroachdb: () => [
+            varsRule(":root", {
+                "--font-family-monospace": FONT.mono,
+                "--font-family-sans-serif": FONT.sans,
+            }),
+            fontRule(FONT.sans, [
+                "p", "body", "strong", "ul", "ol",
+                "thead", "tbody", "tfoot", "tr", "td", "th",
+                ".bs-callout__label", "#toc>ul li a", "#toc-right>ul li a",
+                ".footer-nav li a", ".filters .filter-button",
+            ]),
+            fontRule(FONT.mono, ["pre", "code", "kbd", "samp"]),
+        ].join("\n"),
+
+        "tanstack.com": () => fontRule(FONT.mono, "pre code"),
+    };
+
+    // --- 站点匹配规则 ---
+    // Google 仅匹配主搜索域名（含常见地区域名），避免误伤 gemini / aistudio / docs / mail 等子域名
+    const GOOGLE_SEARCH_HOST_RE = /^(www\.)?google\.com(\.(hk|cn|jp|tw|sg|kr|au))?$/;
+
+    const rulesList = [
+        { domains: "zhihu.com", style: ["zhihu"] },
+        { domains: "github.com", style: ["github"] },
+        { domains: "notion.so", style: ["notion"] },
+        { domains: "bilibili.com", style: ["bilibili"] },
+        { domains: "googlesource.com", style: ["googleSource"] },
+        { domains: GOOGLE_SEARCH_HOST_RE, style: ["google"] },
+        { domains: "youtube.com", style: ["youtube"] },
+        { domains: "dev.to", style: ["dev.to"] },
+        { domains: "medium.com", style: ["medium"] },
+        { domains: "reddit.com", style: ["reddit"] },
+        { domains: "juejin.cn", style: ["juejin"] },
+        { domains: "vuejs.org", style: ["vuejs.org"] },
+        { domains: "grpc.io", style: ["general", "grpc.io"] },
+        { domains: "developer.chrome.com", style: ["developer.chrome.com"] },
+        { domains: "web.dev", style: ["web.dev"] },
+        { domains: "developer.android.com", style: ["developer.android.com"] },
+        { domains: "www.infoq.cn", style: ["infoq.cn"] },
+        { domains: "gin-gonic.com", style: ["gin-gonic.com"] },
+        { domains: "www.typescriptlang.org", style: ["typescriptlang.org"] },
+        { domains: "authing.cn", style: ["authing.cn"] },
+        { domains: "go.dev", style: ["go.dev"] },
+        { domains: "typeorm.io", style: ["typeorm.io"] },
+        { domains: "gorm.io", style: ["gorm.io"] },
+        { domains: "cloudflare.com", style: ["cloudflare.com"] },
+        { domains: "upwork.com", style: ["upwork.com"] },
+        { domains: "stackoverflow.com", style: ["stackoverflow"] },
+        { domains: "gofiber.io", style: ["gofiber.io"] },
+        { domains: "tauri.app", style: ["general", "tauri.app"] },
+        { domains: "docs.rs", style: ["docs.rs"] },
+        { domains: "orm.drizzle.team", style: ["orm.drizzle.team"] },
+        { domains: "www.cockroachlabs.com", style: ["cockroachdb"] },
+        { domains: "tanstack.com", style: ["tanstack.com"] },
+        {
+            domains: ["google.github.io", "doc.rust-lang.org", "course.rs", "gopl-zh.github.io"],
+            style: ["mdBook"],
+        },
+        {
+            domains: "www.pixiv.net",
+            style: ["general"],
+            lang: ["zh-CN"],
+        },
+        {
+            domains: [
+                "flutter.dev", "chaoxing.com", "quora.com",
+                "mybatis.org", "python.org", "huggingface.co", "ithome.com",
+                "v2ex.com", "d2l.ai", "fxshu.top", "fxshu.org", "fxshw.cc",
+                "fuxsw.cc", "loro.dev", "newsminimalist.com",
+            ],
+            style: ["general"],
+        },
+    ];
+
+    function matchDomain(host, pattern) {
+        // 使用 Object.prototype.toString 判断 RegExp，兼容油猴隔离沙盒等跨 Realm 场景
+        if (Object.prototype.toString.call(pattern) === "[object RegExp]") return pattern.test(host);
+        if (Array.isArray(pattern)) return pattern.some((item) => matchDomain(host, item));
+        return host === pattern || host.endsWith(`.${pattern}`);
     }
 
-    .line-number, code, kbd{
-        font-family: ${globalMonoFont} !important;
-    }
-    `,
-    "typescriptlang.org": `
-    html{
-        --body-font: ${globalSansFont} !important;
-    }
-    `,
-    "authing.cn": `
-    body{
-        font-family: ${globalSansFont} !important;
+    function getPageLang() {
+        return document.documentElement?.lang || navigator.language || "zh-CN";
     }
 
-    .styles_equityContainer__12r1u .styles_contextContainer__24onK .styles_contextText__3_t3U{
-        font-family: ${globalSansFont} !important;
-    }
-    `,
-    "go.dev": `
-    body,html{
-        font-family: ${globalSansFont} !important;
-    }
-    pre,code{
-        font-family: ${globalMonoFont} !important;
-    }
-    `,
-    "typeorm.io": `
-        h1, h2, h3{
-            font-family: ${globalSansFont} !important;
-        }
-        code[class*="language-"], pre[class*="language-"]{
-            font-family: ${globalMonoFont} !important;
-    }
-    `,
-    "gorm.io": `
-        .article-title{
-            font-family: ${globalSansFont} !important;
-        }
-        body{
-            font-family: ${globalSansFont} !important;
-        }
+    const host = window.location.hostname;
+    const pageLang = getPageLang();
 
-        pre,code{
-            font-family: ${globalMonoFont} !important;
+    const matchedStyleKeys = new Set();
+    for (const ruleItem of rulesList) {
+        if (!matchDomain(host, ruleItem.domains)) continue;
+        if (ruleItem.lang && !ruleItem.lang.includes(pageLang)) continue;
+        for (const key of ruleItem.style) {
+            matchedStyleKeys.add(key);
         }
-
-        .sidebar-title, .sidebar-link, .toc-link{
-            font-family: ${globalSansFont} !important;
-        }
-
-        .main-nav-link{
-            font-family: ${googleSansFont} !important;
-        }
-    `,
-    "cloudflare.com": `
-        body, button{
-            font-family: ${globalSansFont} !important;
-        }
-
-        code, pre {
-            font-family: ${globalMonoFont} !important;
-        }
-
-
-        .c_ei, .c_eo {
-            font-family: ${globalSansFont} !important;
-        }
-
-        .c_oi {
-            font-family: ${globalMonoFont} !important;
-        }
-
-        /* workers editor window - bottom bar */
-        .windows {
-            font-family: ${globalSansFont} !important;
-        }
-
-
-        /* Workders Editor: 下面修改的字体并未生效 */
-
-        /* workders editor window - left bar (code line number) */
-        .margin-view-overlays{
-            font-family: ${globalMonoFont} !important;
-        }
-
-        /* workers editor window - code */
-        .view-lines.monaco-mouse-cursor-text {
-            font-family: ${globalMonoFont} !important;
-        }
-        .editor-instance{
-            --testMessageDecorationFontFamily: ${globalMonoFont} !important;
-            --code-editorInlayHintsFontFamily: ${globalMonoFont} !important;
-
-        }
-    `,
-    "upwork.com": `
-        :root {
-            --font-family-base: ${globalSansFont} !important;
-            --font-family-monospace: ${globalMonoFont} !important;
-        }
-    `,
-    stackoverflow: `
-
-    html, body{
-        --ff-sans: ${globalSansFont} !important;
-        --ff-mono: ${globalMonoFont} !important;
-        --ff-serif: ${globalSerifFont} !important;
-    }
-    `,
-    "gofiber.io": `
-        :root {
-                --ifm-font-family-base: ${globalSansFont} !important;
-                --ifm-font-family-monospace: ${globalMonoFont} !important;
-        }
-        body {
-            font: 16px/1.6 ${globalSansFont} !important;
-        }
-        input {
-            font-family: ${globalSansFont} !important;
-        }
-  `,
-    "tauri.app": `{
-        :root {
-            --__sl-font-system: ${globalSansFont} !important;
-            --__sl-font-system-mono: ${globalMonoFont} !important;
-        }
-  }`,
-
-    "docs.rs": `
-        code, pre, .code-header {
-            font-family: ${globalMonoFont} !important;
-        }
-  `,
-    "orm.drizzle.team": `
-        code {
-            font-family: ${globalMonoFont} !important;
-        }
-  `,
-    "cockroachdb": `
-        :root {
-            --font-family-monospace: ${globalMonoFont} !important;
-            --font-family-sans-serif: ${globalSansFont} !important;
-        }
-
-        p, body, strong {
-            font-family: ${globalSansFont} !important;
-        }
-
-        ul, ol {
-            font-family: ${globalSansFont} !important;
-        }
-
-        thead, tbody, tfoot, tr, td, th {
-            font-family: ${globalSansFont} !important;
-        }
-
-        /* Style: Callout Title */
-        .bs-callout__label {
-            font-family: ${globalSansFont} !important;
-        }
-
-        /* Style: Table Of Contents */
-        #toc>ul li a, #toc-right>ul li a {
-            font-family: ${globalSansFont} !important;
-        }
-
-        pre, code, kbd, samp {
-            font-family: ${globalMonoFont} !important;
-        }
-
-        /* Style: Footer */
-        .footer-nav li a {
-            font-family: ${globalSansFont} !important;
-        }
-
-        /* Style: Selector */
-        .filters .filter-button {
-            font-family: ${globalSansFont} !important;
-        }
-    `,
-    "tanstack.com": `
-        pre code {
-            font-family: ${globalMonoFont} !important;
-        }
-    `,
-};
-
-const rulesList = [
-    {
-        domains: "github.com",
-        style: ["github"],
-    },
-    {
-        domains: "zhihu.com",
-        style: ["general"],
-    },
-    {
-        domains: "notion.so",
-        style: ["notion"],
-    },
-    {
-        domains: "bilibili.com",
-        style: ["bilibili"],
-    },
-    {
-        domains: "googlesource.com",
-        style: ["googleSource"],
-    },
-    {
-        domains: [
-            "google.com",
-            "google.com.hk",
-            "google.com.jp",
-            "google.com.tw",
-            "google.com.sg",
-            "google.com.kr",
-            "google.com.au",
-        ],
-        style: ["google"],
-    },
-    {
-        domains: "youtube.com",
-        style: ["youtube"],
-    },
-    {
-        domains: "flutter.dev",
-        style: ["general"],
-    },
-    {
-        domains: "chaoxing.com",
-        style: ["general"],
-    },
-    {
-        domains: "dev.to",
-        style: ["dev.to"],
-    },
-    {
-        domains: "medium.com",
-        style: ["medium"],
-    },
-    {
-        domains: "reddit.com",
-        style: ["reddit"],
-    },
-    {
-        domains: "juejin.cn",
-        style: ["juejin"],
-    },
-    {
-        domains: "tauri.app",
-        style: ["general"],
-    },
-    {
-        domains: "quora.com",
-        style: ["general"],
-    },
-    {
-        domains: "vuejs.org",
-        style: ["vuejs.org"],
-    },
-    {
-        domains: "mybatis.org",
-        style: ["general"],
-    },
-    {
-        domains: "grpc.io",
-        style: ["general", "grpc.io"],
-    },
-    {
-        domains: "python.org",
-        style: ["general"],
-    },
-    {
-        domains: "developer.chrome.com",
-        style: ["developer.chrome.com"],
-    },
-    {
-        domains: "web.dev",
-        style: ["web.dev"],
-    },
-    {
-        domains: "developer.android.com",
-        style: ["developer.android.com"],
-    },
-    {
-        domains: "huggingface.co",
-        style: ["general"],
-    },
-    {
-        domains: "ithome.com",
-        style: ["general"],
-    },
-    {
-        domains: "google.github.io",
-        style: ["mdBook"],
-    },
-    {
-        domains: "doc.rust-lang.org",
-        style: ["mdBook"],
-    },
-    {
-        domains: "www.infoq.cn",
-        style: ["infoq.cn"],
-    },
-    {
-        domains: "www.pixiv.net",
-        style: ["general"],
-        lang: ["zh-CN"],
-    },
-    {
-        domains: "gin-gonic.com",
-        style: ["gin-gonic.com"],
-    },
-    {
-        domains: "v2ex.com",
-        style: ["general"],
-    },
-    {
-        domains: "vuejs.org",
-        style: ["vuejs.org"],
-    },
-    {
-        domains: ["d2l.ai"],
-        style: ["general"],
-    },
-    {
-        domains: ["course.rs"],
-        style: ["mdBook"],
-    },
-    {
-        domains: ["www.typescriptlang.org"],
-        style: ["typescriptlang.org"],
-    },
-    {
-        domains: ["authing.cn"],
-        style: ["authing.cn"],
-    },
-    {
-        domains: ["gopl-zh.github.io"],
-        style: ["mdBook"],
-    },
-    {
-        domains: ["go.dev"],
-        style: ["go.dev"],
-    },
-    {
-        domains: ["typeorm.io"],
-        style: ["typeorm.io"],
-    },
-    {
-        domains: ["gorm.io"],
-        style: ["gorm.io"],
-    },
-    {
-        domains: ["fxshu.top", "fuxsw.cc","fxshu.org"],
-        style: ["general"],
-    },
-    {
-        domains: ["cloudflare.com"],
-        style: ["cloudflare.com"],
-    },
-    {
-        domains: ["loro.dev"],
-        style: ["general"],
-    },
-    {
-        domains: ["upwork.com"],
-        style: ["upwork.com"],
-    },
-    {
-        domains: ["stackoverflow.com"],
-        style: ["stackoverflow"],
-    },
-    {
-        domains: ["gofiber.io"],
-        style: ["gofiber.io"],
-    },
-    {
-        domains: ["newsminimalist.com"],
-        style: ["general"],
-    },
-    {
-        domains: ["tauri.app"],
-        style: ["tauri.app"],
-    },
-    {
-        domains: ["docs.rs"],
-        style: ["docs.rs"],
-    },
-    {
-        domains: ["orm.drizzle.team"],
-        style: ["orm.drizzle.team"],
-    },
-    {
-        domains: ["www.cockroachlabs.com"],
-        style: ["cockroachdb"],
-    },
-    {
-        domains: ["tanstack.com"],
-        style: ["tanstack.com"],
-    },
-];
-
-// using filter to find the matched rule
-const filteredList = rulesList.filter(({ domains, lang }) => {
-    let isMatch = true;
-
-    if (domains instanceof RegExp) {
-        isMatch = domains.test(domain);
-    } else if (typeof domains === "string") {
-        isMatch = domain.endsWith(domains);
-    } else if (Array.isArray(domains)) {
-        isMatch = domains.some((item) => domain.endsWith(item));
-    } else {
-        isMatch = false;
     }
 
-    // if the rule has a "lang" property
-    // and the "lang" property doesn't contain current language => skip
-    if (isMatch === true && lang !== undefined && !lang.includes(lang)) {
-        console.log("language not match, skip this rule");
-        isMatch = false;
-    }
-    return isMatch;
-});
+    if (matchedStyleKeys.size === 0) return;
 
-const style = filteredList
-    .flatMap(({ style: keyIndices }) => keyIndices.map((key) => styleList[key]))
-    .join("\n");
+    const cssText = Array.from(matchedStyleKeys, (key) => styleBuilders[key]?.() || "")
+        .filter(Boolean)
+        .join("\n");
 
-// 负责确保 #plum-font-css 样式标签存在的函数
-// 注意：这个函数应该只负责插入，不负责删除旧的，因为我们假设被观察者会将其删除
-function ensurePlumFontStyles() {
-    const head = document.head || document.getElementsByTagName("head")[0]; // 确保获取到 head
-    if (!head) {
-        console.error("Head element not found, cannot apply styles.");
-        return;
-    }
+    if (!cssText) return;
 
-    let cssTag = document.getElementById('plum-font-css');
+    // --- 样式注入与 SPA 守护 ---
+    const STYLE_ID = "plum-font-css";
+    let headObserved = false;
 
-    if (!cssTag) {
-        // 如果样式标签不存在，则创建并添加
-        cssTag = document.createElement("style");
-        cssTag.id = 'plum-font-css';
-        cssTag.textContent = style; // 使用 textContent 更简洁安全
-        head.appendChild(cssTag);
-        console.log("PlumFont styles created and applied to head.");
-    }
-    // 如果已存在，则不做任何处理，符合你的性能要求
-}
-
-
-// --- 1. 初始加载时应用样式 ---
-// 为了确保在文档准备好或脚本运行的第一个可能时机应用样式
-// document-end 或 document-idle 的油猴脚本通常在这个时候执行。
-ensurePlumFontStyles();
-
-// --- 2. 监听 <head> 元素的变化 ---
-// 目标是当 <head> 内部的子节点（包括我们的 <style> 标签）被移除时触发。
-const headObserverCallback = (mutationsList, observer) => {
-    let styleTagRemoved = false;
-    for (const mutation of mutationsList) {
-        if (mutation.type === 'childList') {
-            // 检查是否有节点被移除
-            mutation.removedNodes.forEach(node => {
-                if (node.id === 'plum-font-css' && node.tagName === 'STYLE') {
-                    styleTagRemoved = true;
-                    console.log("#plum-font-css tag was removed.");
-                }
-            });
-            // 也可以简单地检查 head 中是否存在 #plum-font-css
-            // 如果 MutationObserver 触发，就重新检查一下确保存在
-            if (!document.getElementById('plum-font-css')) {
-                styleTagRemoved = true; // 即使不是直接被移除的，只要不存在就认为需要重新应用
+    function observeHead() {
+        if (!document.head || headObserved) return;
+        headObserved = true;
+        const headObserver = new MutationObserver(() => {
+            if (!document.getElementById(STYLE_ID)) {
+                ensureDomStyle();
             }
+        });
+        headObserver.observe(document.head, { childList: true, subtree: false });
+    }
+
+    function ensureDomStyle() {
+        const container = document.head || document.documentElement;
+        if (!container) return false;
+
+        let cssTag = document.getElementById(STYLE_ID);
+        if (!cssTag) {
+            cssTag = document.createElement("style");
+            cssTag.id = STYLE_ID;
+            cssTag.textContent = cssText;
+            container.appendChild(cssTag);
+        } else if (document.head && cssTag.parentElement !== document.head) {
+            // 若最早挂载在 <html> 上，待 <head> 解析就绪后迁入 <head>
+            document.head.appendChild(cssTag);
+        }
+
+        observeHead();
+        return true;
+    }
+
+    // 优先使用 GM_addStyle（可绕过 Google 等站点的严格 CSP style-src 限制）
+    let useDomFallback = true;
+    if (typeof GM_addStyle === "function") {
+        const gmTag = GM_addStyle(cssText);
+        if (gmTag && typeof gmTag === "object" && "id" in gmTag) {
+            gmTag.id = STYLE_ID;
+            observeHead();
+        } else {
+            // 现代 MV3 管理器可能通过 adoptedStyleSheets / scripting.insertCSS 注入而不返回 DOM 节点，无需再监听 <head>
+            useDomFallback = false;
         }
     }
 
-    // 如果检测到我们的 style 标签被移除，或者干脆不存在了
-    if (styleTagRemoved) {
-        ensurePlumFontStyles(); // 重新确保它存在
+    if (useDomFallback && (!ensureDomStyle() || !document.head)) {
+        // document-start 阶段 <head> 尚未创建时，等待节点就绪后立即注入并挂载 headObserver
+        const initObserver = new MutationObserver(() => {
+            ensureDomStyle();
+            if (headObserved) {
+                initObserver.disconnect();
+            }
+        });
+        initObserver.observe(document, { childList: true, subtree: true });
     }
-};
-
-// 创建 MutationObserver 实例，观察 <head>
-const headElement = document.head || document.getElementsByTagName("head")[0];
-if (headElement) {
-    const headObserver = new MutationObserver(headObserverCallback);
-
-    // 我们只关心 <head> 的直接子节点（childList）的增删，不关心子孙节点（subtree: false）
-    // 也不需要关心属性变化（attributes: false），这样是最轻量级的监听。
-    headObserver.observe(headElement, { childList: true, subtree: false });
-    console.log("MutationObserver for <head> childList initialized.");
-} else {
-    console.error("Could not find <head> element to observe.");
-}
+})();
